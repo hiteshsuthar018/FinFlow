@@ -4,6 +4,8 @@ import { getSession } from "@/lib/auth";
 import { Category } from "@prisma/client";
 import { z } from "zod";
 
+export const dynamic = "force-dynamic";
+
 const expenseSchema = z.object({
   amount: z.number().positive(),
   category: z.enum(["FOOD", "TRAVEL", "BILLS", "ENTERTAINMENT", "OTHERS"]),
@@ -17,7 +19,7 @@ export async function GET(request: NextRequest) {
     if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { searchParams } = new URL(request.url);
-    const category = searchParams.get("category") as Category | null;
+    const category = searchParams.get("category");
     const month = searchParams.get("month"); // format: YYYY-MM
     const page = parseInt(searchParams.get("page") || "1");
     const limit = parseInt(searchParams.get("limit") || "50");
@@ -25,7 +27,7 @@ export async function GET(request: NextRequest) {
     const where: Record<string, unknown> = { userId: session.userId };
 
     if (category && category !== "ALL") {
-      where.category = category;
+      where.category = category as Category;
     }
 
     if (month) {

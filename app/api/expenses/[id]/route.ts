@@ -4,6 +4,8 @@ import { getSession } from "@/lib/auth";
 import { Category } from "@prisma/client";
 import { z } from "zod";
 
+export const dynamic = "force-dynamic";
+
 const updateSchema = z.object({
   amount: z.number().positive().optional(),
   category: z.enum(["FOOD", "TRAVEL", "BILLS", "ENTERTAINMENT", "OTHERS"]).optional(),

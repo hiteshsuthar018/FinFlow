@@ -12,3 +12,5 @@ coverage
 *.swo
 *.swn
 .next
+build
+out

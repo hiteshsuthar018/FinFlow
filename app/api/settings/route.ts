@@ -3,6 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { z } from "zod";
 
+export const dynamic = "force-dynamic";
+
 const settingsSchema = z.object({
   salary: z.number().positive().optional(),
   geminiKey: z.string().optional(),
